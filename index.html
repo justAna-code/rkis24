@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>какая-то практика</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header>
+		<h1 align="center">Массивы и коллекции</h1>
+	</header>
+
+	<script src="orders.js"></script>
+
+	<script>	
+		let filteredOrders = orders.filter(function(item) {
+			return item.order.num !== "2341/4";
+		});
+
+		localStorage.setItem('savedOrders', JSON.stringify(filteredOrders));
+	</script>
+
+	<div style="text-align: center; margin: 40px auto; max-width: 900px; padding: 0 20px;">
+		<p>Данные успешно загружены и сохранены в веб-хранилище.</p>
+		<a href="target.html" class="link-btn">Переход на страницу target.html &rarr;</a>
+	</div>
+
+	<footer align="center">
+		<h3>Добро пожаловать</h3>
+	</footer>
+</body>
+</html>

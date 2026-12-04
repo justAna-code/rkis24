@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>Программирование в среде JavaScript</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header>
+		<h1 align="center">Список заказов</h1>
+	</header>
+
+	<div id="con"></div>
+
+	<script>			
+		let savedData = localStorage.getItem('savedOrders');
+		let container = document.getElementById('con');
+
+		if (savedData) {
+			let ordersArray = JSON.parse(savedData);
+			let outputHTML = "";
+
+			for (let i = 0; i < ordersArray.length; i++) {
+				let currentOrder = ordersArray[i];
+				let user = currentOrder.user;
+				let order = currentOrder.order;
+				let products = currentOrder.products;
+
+				outputHTML += `<div class="order-card">`;
+				
+				outputHTML += `<div class="user-info">
+					${user.name} ${user.surname}
+					<span>e-mail: ${user.email} | тел. ${user.phone}</span>
+				</div>`;
+
+				outputHTML += `<div class="order-info">
+					<span class="label">Номер заказа:</span> <span class="value">${order.num}</span>
+					<span class="label">от</span> <span class="value">${order.order_date}</span><br>
+					<span class="label">Цена:</span> <span class="value">${order.total_price} (скидка - ${order.discount}) (у.е.)</span><br>
+					<span class="label">Тип доставки:</span> <span class="value">${order.delivery_type}</span><br>
+					<span class="label">Адрес:</span> <span class="value">г. ${order.adress.city}, ${order.adress.street}, ${order.adress.house}</span>
+				</div>`;
+
+				for (let j = 0; j < products.length; j++) {
+					let product = products[j];
+					
+					outputHTML += `<div class="product-item">`;
+					
+					outputHTML += `<span><span class="label">Артикул:</span> <span class="value">${product.articul}</span></span>`;
+					outputHTML += `<span><span class="label">Название:</span> <span class="value">${product.name}</span></span>`;
+					
+					if (product.brand) outputHTML += `<span><span class="label">Бренд:</span> <span class="value">${product.brand}</span></span>`;
+					if (product.firm) outputHTML += `<span><span class="label">Фирма:</span> <span class="value">${product.firm}</span></span>`;
+					if (product.model) outputHTML += `<span><span class="label">Модель:</span> <span class="value">${product.model}</span></span>`;
+					if (product.color) outputHTML += `<span><span class="label">Цвет:</span> <span class="value">${product.color}</span></span>`;
+					if (product.season) outputHTML += `<span><span class="label">Сезон:</span> <span class="value">${product.season}</span></span>`;
+					if (product.cpu) outputHTML += `<span><span class="label">Процессор:</span> <span class="value">${product.cpu}</span></span>`;
+					if (product.ram) outputHTML += `<span><span class="label">ОЗУ:</span> <span class="value">${product.ram}</span></span>`;
+					if (product.diagonal) outputHTML += `<span><span class="label">Диагональ:</span> <span class="value">${product.diagonal}</span></span>`;
+					
+					outputHTML += `<span><span class="label">Цена:</span> <span class="value">${product.price} (у.е.)</span></span>`;
+					outputHTML += `<span><span class="label">Изображение:</span> <span class="value">${product.image}</span></span>`;
+					
+					outputHTML += `</div>`;
+				}
+
+				outputHTML += `</div>`;
+			}
+
+			container.innerHTML = outputHTML;
+		} else {
+			container.innerHTML = "<p style='text-align:center;'>Данные о заказах не найдены. Пожалуйста, вернитесь на главную страницу.</p>";
+		}
+	</script>
+
+	<footer align="center">
+		<h3>Добро пожаловать</h3>
+	</footer>
+</body>
+</html>
